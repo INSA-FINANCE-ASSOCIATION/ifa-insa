@@ -1,0 +1,250 @@
+/* =============================================
+   IFA — Refresh (déc. 2026) : direction Apple / Tesla
+   Chargé après refonte.css. Supprimer ce fichier + ses <link> = retour à la refonte de novembre.
+   ============================================= */
+
+:root {
+    --x-font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
+    --x-ink: #1d1d1f;
+    --x-ink-2: #6e6e73;
+    --x-line: #d2d2d7;
+    --x-bg-alt: #f5f5f7;
+    --x-black: #000;
+    --x-gold: #c9a227;
+    --x-gold-text: #8a6a00;
+    --x-radius: 28px;
+    --x-ease: cubic-bezier(0.28, 0.11, 0.32, 1);
+}
+
+/* ---------- Typo : une seule famille sans-serif, partout (sauf icônes) ---------- */
+body,
+body *:not(i):not([class*="fa-"]):not(.fa):not(.fas):not(.fab):not(.far) {
+    font-family: var(--x-font) !important;
+}
+body { color: var(--x-ink); font-size: 17px; line-height: 1.5; letter-spacing: -0.016em; }
+h1, h2, h3, h4, h5, h6 { font-weight: 600 !important; letter-spacing: -0.03em; }
+::selection { background: var(--x-ink); color: #fff; }
+
+/* ---------- Navbar : fine, noire, vitrée ---------- */
+.navbar, .navbar.scrolled {
+    background: rgba(0, 0, 0, 0.72) !important;
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 0 !important;
+    padding: 0 !important;
+}
+.nav-container { height: 52px; }
+.logo-img { height: 28px !important; }
+.logo-text { font-size: 1.05rem !important; letter-spacing: 0.04em !important; }
+.nav-links a { font-size: 12.5px !important; font-weight: 400 !important; color: rgba(255, 255, 255, 0.8) !important; }
+.nav-links a:hover { color: #fff !important; }
+.nav-links > li > a::after { display: none !important; }
+.nav-cta a { padding: 5px 14px !important; font-weight: 500 !important; font-size: 12.5px !important; }
+.nav-social .instagram-link, .nav-social .linkedin-link { border: 0 !important; width: 32px; height: 32px; }
+
+/* ---------- Boutons : pilules plates ---------- */
+.btn {
+    padding: 13px 26px !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    letter-spacing: -0.01em !important;
+    transform: none !important;
+}
+/* sur fond clair : noir, façon Apple */
+section:not(.hero-v2):not(.page-hero) .btn-primary {
+    background: var(--x-ink) !important;
+    border-color: var(--x-ink) !important;
+    color: #fff !important;
+}
+section:not(.hero-v2):not(.page-hero) .btn-primary:hover { background: #000 !important; border-color: #000 !important; }
+section#rejoindre .membership-card:first-child .btn-primary { background: #fff !important; border-color: #fff !important; color: var(--x-ink) !important; }
+
+/* ---------- Hero d'accueil : noir, centré, typo géante ---------- */
+.hero-v2 {
+    background: var(--x-black) !important;
+    min-height: 100svh;
+    padding: 140px 0 72px !important;
+    text-align: center;
+}
+.hero-v2-bg {
+    background:
+        radial-gradient(50% 45% at 50% 110%, rgba(201, 162, 39, 0.28) 0%, transparent 70%),
+        radial-gradient(40% 40% at 50% 100%, rgba(26, 42, 94, 0.7) 0%, transparent 75%) !important;
+    -webkit-mask-image: none !important;
+            mask-image: none !important;
+}
+.hero-v2-inner {
+    grid-template-columns: 1fr !important;
+    gap: 96px !important;
+    justify-items: center;
+}
+.hero-v2-text { max-width: 1040px; display: flex; flex-direction: column; align-items: center; }
+.hero-v2-eyebrow { justify-content: center; letter-spacing: 0.08em !important; font-weight: 500 !important; color: var(--x-gold) !important; }
+.hero-v2-title {
+    font-size: clamp(3rem, 8vw, 7rem) !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    letter-spacing: -0.05em !important;
+}
+.hero-v2-title em {
+    background: linear-gradient(90deg, #f3dc8a, var(--x-gold));
+    -webkit-background-clip: text;
+            background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.hero-v2-lead {
+    max-width: 680px !important;
+    font-size: clamp(1.1rem, 1.6vw, 1.35rem) !important;
+    line-height: 1.45 !important;
+    color: #a1a1a6 !important;
+}
+.hero-v2-buttons { justify-content: center; }
+.hero-v2 .btn-secondary { border-color: rgba(255, 255, 255, 0.25) !important; }
+
+/* stats : rangée horizontale, gros chiffres */
+.hero-v2-stats { width: 100%; max-width: 960px; border-top: 0 !important; padding-top: 0 !important; }
+.hero-v2-stats .stats-intro { text-align: center !important; color: var(--x-ink-2) !important; letter-spacing: 0.08em !important; font-weight: 500 !important; margin-bottom: 24px !important; }
+.hero-v2-stats .stats-grid { display: grid !important; grid-template-columns: repeat(3, 1fr); }
+.hero-v2-stats .stat-item {
+    flex-direction: column;
+    align-items: center !important;
+    gap: 6px !important;
+    border-bottom: 0 !important;
+    padding: 0 16px !important;
+    text-align: center !important;
+}
+.hero-v2-stats .stat-item + .stat-item { border-left: 1px solid rgba(255, 255, 255, 0.12) !important; }
+.hero-v2-stats .stat-number { order: 1 !important; font-size: clamp(2.6rem, 5vw, 4.2rem) !important; font-weight: 600 !important; letter-spacing: -0.04em; }
+.hero-v2-stats .stat-label { order: 2 !important; color: #86868b !important; font-size: 0.95rem !important; }
+
+/* ---------- Sections : rythme vertical généreux ---------- */
+#apropos, #articles, #rejoindre, #actualites, #contact, #evenements, #partenaires, #soutenir, #intervenant {
+    padding-top: 140px !important;
+    padding-bottom: 140px !important;
+}
+#equipe { padding-bottom: 140px !important; }
+#apropos, #equipe, #rejoindre, #contact { background: #fff !important; }
+.actualites, #articles, #actualites { background: var(--x-bg-alt) !important; }
+
+.section-header { margin-bottom: 72px !important; }
+.section-eyebrow { color: var(--x-gold-text) !important; letter-spacing: 0.06em !important; font-weight: 600 !important; font-size: 0.85rem !important; }
+.section-header h2 {
+    font-size: clamp(2.6rem, 6vw, 5rem) !important;
+    font-weight: 700 !important;
+    line-height: 1.04 !important;
+    letter-spacing: -0.045em !important;
+    color: var(--x-ink) !important;
+}
+.section-subtitle { font-size: clamp(1.1rem, 1.6vw, 1.35rem) !important; color: var(--x-ink-2) !important; line-height: 1.4; }
+
+/* ---------- Sponsors : bandeau discret ---------- */
+.home-sponsors { border-bottom: 0 !important; background: #fff !important; }
+.home-sponsors-label { letter-spacing: 0.06em !important; font-weight: 500 !important; color: var(--x-ink-2) !important; }
+.home-sponsor img { filter: grayscale(1); opacity: 0.7; transition: filter 0.4s, opacity 0.4s; }
+.home-sponsor:hover img { filter: none; opacity: 1; }
+
+/* ---------- À propos ---------- */
+.about-title { font-size: 1.75rem !important; letter-spacing: -0.03em; }
+.about-text p { font-size: 1.1rem !important; color: var(--x-ink-2) !important; }
+.features-list li { color: var(--x-ink) !important; font-size: 1.05rem; }
+.features-list li i { color: var(--x-ink) !important; }
+.about-card { background: var(--x-black) !important; border: 0 !important; border-radius: var(--x-radius) !important; padding: 56px 44px !important; }
+.about-card h3 { color: #86868b !important; letter-spacing: 0.06em !important; }
+.about-card p { font-size: 1.9rem !important; font-weight: 600; letter-spacing: -0.035em; line-height: 1.15 !important; }
+
+/* ---------- Photo d'équipe : grand visuel ---------- */
+.team-photo { border: 0 !important; border-radius: var(--x-radius) !important; overflow: hidden; max-width: 1200px; margin: 0 auto; }
+.team-photo img { display: block; width: 100%; transition: transform 1.2s var(--x-ease); }
+.team-photo:hover img { transform: scale(1.02); }
+
+/* ---------- Cartes ---------- */
+.article-card {
+    border: 0 !important;
+    border-radius: 22px !important;
+    box-shadow: none !important;
+}
+.article-card:hover { transform: scale(1.015) !important; box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.2) !important; }
+.article-card img { transition: transform 0.8s var(--x-ease); }
+.article-card:hover img { transform: scale(1.04); }
+.article-content h3 { font-size: 1.2rem !important; font-weight: 600 !important; letter-spacing: -0.025em !important; }
+.read-more { color: #0066cc !important; font-weight: 500 !important; }
+.read-more i { color: inherit !important; }
+.article-category { letter-spacing: 0.02em !important; font-weight: 500 !important; background: rgba(0, 0, 0, 0.65) !important; }
+
+.membership-card {
+    border: 0 !important;
+    border-radius: var(--x-radius) !important;
+    background: var(--x-bg-alt) !important;
+    padding: 48px 44px !important;
+}
+.membership-card:first-child { background: var(--x-black) !important; }
+.membership-card:hover { transform: scale(1.01) !important; box-shadow: none !important; }
+.membership-card h3 { font-size: 2rem !important; font-weight: 700 !important; letter-spacing: -0.04em !important; }
+.membership-icon { border-radius: 50% !important; }
+
+.tl-content, .partenaire-card, .sponsor-platinium-card { border-radius: 22px !important; }
+.tl-title, .tl-day { font-weight: 600 !important; letter-spacing: -0.025em; }
+
+/* ---------- Formulaires ---------- */
+.contact-form { border: 0 !important; background: var(--x-bg-alt) !important; border-radius: var(--x-radius) !important; }
+.contact-form input, .contact-form textarea, .contact-form select,
+.membership-form input, .membership-form select {
+    border-color: var(--x-line) !important;
+    border-radius: 12px !important;
+    font-size: 16px !important;
+}
+.contact-form input:focus, .contact-form textarea:focus, .contact-form select:focus,
+.membership-form input:focus, .membership-form select:focus {
+    border-color: #0071e3 !important;
+    box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.15) !important;
+}
+.contact-item i { border: 0 !important; background: var(--x-bg-alt) !important; }
+
+/* ---------- Pages intérieures + simulateur ---------- */
+.page-hero, .sim-hero { background: var(--x-black) !important; padding-top: 170px !important; padding-bottom: 110px !important; }
+.page-hero::before {
+    background: radial-gradient(50% 60% at 50% 120%, rgba(201, 162, 39, 0.22) 0%, transparent 70%) !important;
+    -webkit-mask-image: none !important;
+            mask-image: none !important;
+}
+.page-hero-content { max-width: 960px !important; }
+.page-hero-content h1, .sim-hero h1 {
+    font-size: clamp(2.8rem, 7vw, 5.5rem) !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.05em !important;
+    line-height: 1.02 !important;
+}
+.page-hero-content p { font-size: clamp(1.1rem, 1.6vw, 1.35rem) !important; color: #a1a1a6 !important; }
+.page-hero-breadcrumb { border-color: rgba(255, 255, 255, 0.15) !important; font-size: 13px !important; }
+
+/* ---------- Footer : clair et discret, façon Apple ---------- */
+.footer { background: var(--x-bg-alt) !important; border-top: 0 !important; }
+.footer, .footer p, .footer li, .footer a { color: var(--x-ink-2) !important; font-size: 12px !important; }
+.footer h4 { color: var(--x-ink) !important; letter-spacing: 0 !important; text-transform: none !important; font-size: 12px !important; font-weight: 600 !important; }
+.footer a:hover { color: var(--x-ink) !important; transform: none !important; text-decoration: underline; }
+.footer-logo span { color: var(--x-ink) !important; }
+.footer-bottom { border-top: 1px solid var(--x-line) !important; }
+.footer .social-link { border: 0 !important; background: #e8e8ed !important; color: var(--x-ink) !important; }
+.footer .social-link i { color: var(--x-ink) !important; }
+
+.scroll-top-btn, .scroll-to-top { background: rgba(29, 29, 31, 0.8) !important; backdrop-filter: blur(12px); border: 0 !important; }
+
+/* Reveal : plus ample, plus lent */
+.reveal { transform: translateY(32px); transition-duration: 1.2s !important; }
+
+@media (max-width: 768px) {
+    #apropos, #articles, #rejoindre, #actualites, #contact, #evenements, #partenaires, #soutenir, #intervenant {
+        padding-top: 88px !important;
+        padding-bottom: 88px !important;
+    }
+    #equipe { padding-bottom: 88px !important; }
+    .hero-v2 { min-height: 0; padding: 120px 0 64px !important; }
+    .hero-v2-inner { gap: 64px !important; }
+    .hero-v2-stats .stat-item { padding: 0 6px !important; }
+    .hero-v2-stats .stat-label { font-size: 0.8rem !important; }
+    .nav-links a { font-size: 17px !important; }
+    .membership-card { padding: 36px 26px !important; }
+}
+
+/* titres longs (simulateur) : un cran plus petit */
+.sim-hero h1 { font-size: clamp(2.4rem, 5.5vw, 4.4rem) !important; }
